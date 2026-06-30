@@ -1,0 +1,524 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+body {
+    background-color: black;
+    /* CAPA OSCURA (70%) SOBRE EL FONDO ANIMADO DE SPACEHEY */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://64.media.tumblr.com/fd9dea9bd9c3d403dff1ac61caca1091/tumblr_orpi2cL3QU1wpzpibo1_400.gifv');
+    background-repeat: repeat;
+    background-attachment: fixed; /* Mantiene el fondo quieto al hacer scroll para que no canse la vista */
+    color: #ff007f;
+    /* APLICAMOS LA NUEVA TIPOGRAFÍA RETRO A TODO EL SITIO */
+    font-family: 'Potta One', system-ui, sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+/* --- BANNER Y ELEMENTOS DE ENCABEZADO --- */
+.banner-nyan {
+    background-image: url('gif/nyancat.gif');
+    background-repeat: repeat-x;
+    background-position: center;
+    padding: 60px 0;
+    width: 100%;
+}
+
+h1 {
+    font-size: 60px;
+    margin: 0;
+    font-family: 'Potta One', cursive, sans-serif;
+    background-image: url('gif/brillos.gif');
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 3px #ffd1dc) drop-shadow(0 0 25px #ffd1dc);
+}
+
+/* Título de la carta con estilo de resplandor combinado */
+h2 {
+    color: #00ffff;                                         
+    font-family: 'Potta One', 'Comic Sans MS', cursive, sans-serif;
+    text-align: center; 
+    text-shadow: 2px 2px 3px #ffd1dc, 0 0 25px #ffd1dc, 0 0 5px black;
+}
+
+/* --- TEXTO DE LA CARTA --- */
+p {
+    color: #ffffff;                                      
+    font-size: 18px;
+    line-height: 1.8;                                      
+    text-shadow: 1px 1px 2px #000000, 0 0 8px #000000;
+}
+
+/* --- ESTRUCTURA Y ESTRUCTURA DE COLUMNAS (LAYOUT) --- */
+.layout-columnas {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px; /* Un poco más de espacio entre bloques */
+    max-width: 95%; /* Permite que use casi toda la pantalla horizontal */
+    margin: 40px auto;
+    padding: 0 10px;
+}
+
+.columna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 400px; /* Controla el tamaño de los bloques laterales y GIFs */
+    flex-shrink: 0; /* Evita que las columnas de los lados se deformen */
+}
+
+.seccion-principal {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    flex-grow: 1; /* Hace que el centro use de forma inteligente el espacio restante */
+    max-width: 900px; /* Evita que se estire al infinito en pantallas gigantes */
+}
+
+/* Contenedor unificado: Estilo estético SpaceHey/Anime */
+.contenedor-principal {
+    background-color: rgba(10, 10, 10, 0.92); /* Un fondo negro profundo semi-transparente */
+    background-image: none; /* <-- Esto elimina la imagen ruidosa de fondo */
+    border: 3px solid #ff007f;            
+    border-radius: 12px;                   
+    min-width: 450px; 
+    max-width: 800px;                      
+    flex-grow: 1;
+    margin: 0;
+    padding: 30px;                                         
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.6); /* Un brillo neón más potente para compensar */
+    text-align: left; 
+}
+
+.seccion-principal {
+    display: flex;
+    flex-direction: column; /* Esto obliga a los elementos a ponerse uno abajo del otro */
+    align-items: center;    /* Centra la carta y el video perfectamente en el eje horizontal */
+    gap: 30px;              /* Un espacio óptimo para que no quede tan separado */
+    width: 100%;            /* Ocupa todo el espacio central disponible */
+}
+
+/* --- MODIFICA ESTO PARA CAMBIAR EL TAMAÑO DEL VIDEO --- */
+.contenedor-video video {
+    width: 100%;
+    max-width: 777px;       /* <-- CAMBIA ESTE NÚMERO para agrandar o achicar el video */
+    height: auto;           /* Mantiene la proporción original para que no se deforme */
+    border-radius: 12px;    /* Bordes redondeados estéticos */
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.5); /* Destello neón */
+    background-color: #000000;
+}
+
+/* --- COMPONENTE: REPRODUCTOR DE MÚSICA RETRO --- */
+.reproductor-musica {
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 15px; 
+    border: 2px solid #ff007f;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+    width: 100%; /* Toma el ancho exacto de la columna lateral */
+    box-sizing: border-box;
+}
+
+.modulo-disco {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px auto;
+    border: 8px solid #111;
+    border-radius: 50%;
+    background-color: #050505;
+}
+
+.vinilo-giratorio {
+    width: 184px;
+    height: 184px;
+    border-radius: 50%;
+    background-color: #111;
+    background: repeating-radial-gradient(
+        circle at center,
+        #333 0%,
+        #333 3%,
+        #111 4%,
+        #111 7%
+    );
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    animation: girarVinilo 2.5s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinilo-giratorio::after {
+    content: '';
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #ff007f;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 8px #ff007f;
+}
+
+.brazo-aguja {
+    width: 80px;
+    height: 8px;
+    background-color: #999;
+    position: absolute;
+    top: 20px;
+    right: -5px;
+    border-radius: 4px;
+    transform: rotate(15deg);
+    transform-origin: 10% 50%;
+    z-index: 2;
+    transition: transform 0.5s ease-out;
+}
+
+.controles-retro {
+    background-color: #111;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.led-display {
+    font-family: 'Courier New', monospace;
+    color: #00ffff;
+    background-color: #050505;
+    padding: 6px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #00ffff;
+    font-size: 13px;
+}
+
+#selector-playlist {
+    width: 100%;
+    background-color: #050505;
+    color: #00ffff;
+    border: 1px solid #ff007f;
+    padding: 8px;
+    border-radius: 50px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    margin-bottom: 10px;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+}
+
+#selector-playlist option {
+    background-color: #111;
+    color: #ffffff;
+}
+
+.botonera {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#btn-play {
+    background-color: transparent;
+    color: #ff007f;
+    border: 2px solid #ff007f;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+}
+
+#btn-play:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 10px #ff007f;
+}
+
+#btn-prev, #btn-next {
+    background-color: transparent;
+    color: #00ffff;
+    border: 2px solid #00ffff;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+}
+
+#btn-prev:hover, #btn-next:hover {
+    background-color: #00ffff;
+    color: #000000;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* --- TARJETA DE PERFIL (ESTILO STEAM / GAMER) --- */
+.tarjeta-perfil {
+    background-color: rgba(10, 10, 10, 0.9);
+    border: 2px solid #ff007f;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+    font-family: 'Courier New', monospace;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar-marco {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #00ffff;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.perfil-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perfil-usuario {
+    display: flex;
+    flex-direction: column;
+}
+
+.nickname {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+.status.online {
+    color: #00ff00;
+    font-size: 11px;
+    margin-top: 3px;
+    animation: pulsoOnline 2s infinite;
+}
+
+.perfil-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-item {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.info-item .label {
+    color: #888;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 1px;
+}
+
+.info-item .valor {
+    color: #ffffff;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes girarVinilo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulsoOnline {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* --- CONFIGURACIÓN DE LA SECCIÓN CENTRAL --- */
+.seccion-principal {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 35px;              /* Separación equilibrada entre cajas, video y audio */
+    width: 100%;            
+}
+
+/* --- ESTILOS COMPLEMENTARIOS PARA EL SEGUNDO CUADRO --- */
+.segundo-cuadro {
+    margin-top: 10px;       /* Ajuste fino de posición */
+    background-color: #1a1a2e !important; /* <-- CAMBIA ESTE COLOR (ejemplo: un morado oscuro) */
+    border: 3px solid #ff0000 !important;  /* <-- Opcional: Cambia el borde a azul neón, verde, etc. */
+    box-shadow: 0 0 15px rgb(255, 2, 2) !important; /* <-- Opcional: El brillo del nuevo borde */
+}
+
+/* --- ESTILOS PARA EL REPRODUCTOR MP3 --- */
+.contenedor-audio {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.contenedor-audio audio {
+    width: 100%;
+    max-width: 500px;       /* Ancho ideal para que cuadre con el video */
+    box-shadow: 0 0 15px rgb(252, 5, 5); /* Brillo neón fucsia */
+    border-radius: 30px;    /* Hace el reproductor de audio más redondeado y moderno */
+}
+
+.cuadro-diferente {
+    background-color: #1a1a2e !important; /* <-- CAMBIA ESTE COLOR (ejemplo: un morado oscuro) */
+    border: 3px solid #ff0000 !important;  /* <-- Opcional: Cambia el borde a azul neón, verde, etc. */
+    box-shadow: 0 0 15px rgba(247, 0, 0, 0.5) !important; /* <-- Opcional: El brillo del nuevo borde */
+}
+
+/* --- VINILO GIRATORIO DE MY CHEMICAL ROMANCE --- */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.recordPlayer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-top: -200px; /* <-- Bajamos de 100px a 5px para pegarlo bien al audio */
+}
+
+.vinyl {
+  height: 150px;
+  margin-left: 55px;
+  padding: 10px;
+  animation: spin 1.88s linear infinite;
+  position: absolute;
+}
+
+.vinylCover {
+  height: 150px;
+  position: relative;
+  z-index: 1;
+  margin-right: 55px;
+  border: 2px solid #ff007f; 
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+}
+
+/* --- CURSOR DE CALAVERA PERSONALIZADO --- */
+* {
+  cursor: url(https://cur.cursors-4u.net/holidays/hol-4/hol338.cur), auto !important;
+}
+
+/* --- PANTALLA DE CARGA RETRO (LAIN) --- */
+body:before {
+  content: " ";
+  height: 100vh;
+  width: 100vw;
+  display: block;
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  z-index: 99999; /* Lo subimos al máximo para que tape los GIFs laterales y el reproductor */
+  background-image: url(https://4.bp.blogspot.com/-u7SOitKmXFo/V8G_6BdZAQI/AAAAAAAAqWw/X4yf4M_f0gou7QvyCsq_CoKhMERGCblKQCLcB/s1600/SAMARA%2Bdigo%2BLAIN.gif);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: black; /* Fondo negro por si el GIF tarda un milisegundo en cargar */
+  animation: yourAnimation 2s ease 1s 1 normal forwards; /* Subí a 2s para que se disfrute más el efecto */
+  pointer-events: none;
+}
+
+@keyframes yourAnimation { 
+  0.0% { opacity: 1; } 
+  85% { opacity: 1; } 
+  100% { opacity: 0; display: none; } 
+}
+
+/* --- ESTILOS DEL CARRUSEL DE FOTOS --- */
+.carrusel-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    max-width: 800px;
+    margin: 20px auto 0 auto;
+}
+
+.carrusel-fotos {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px;
+    width: 100%;
+    /* Oculta la barra de scroll fea en la mayoría de navegadores */
+    scrollbar-width: none; 
+}
+
+.carrusel-fotos::-webkit-scrollbar {
+    display: none; /* Oculta scroll en Chrome/Safari */
+}
+
+.carrusel-fotos img {
+    height: 250px;
+    width: auto;
+    border-radius: 10px;
+    border: 2px solid #ff007f;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+    flex-shrink: 0; /* Evita que las imágenes se aplasten */
+    transition: transform 0.3s ease;
+}
+
+.carrusel-fotos img:hover {
+    transform: scale(1.03);
+    border-color: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* Botones retro de las esquinas */
+.btn-carrusel {
+    background-color: #000;
+    color: #ff007f;
+    border: 2px solid #ff007f;
+    font-size: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.2s ease;
+    margin: 0 10px;
+}
+
+.btn-carrusel:hover {
+    background-color: #ff007f;
+    color: #000;
+    box-shadow: 0 0 10px #ff007f;
+}
+
+/* --- ESTILOS DE ESTAMPAS CREEPYPASTAS --- */
+.stamp-retro {
+    height: 35px; /* Altura estándar de las estampas de SpaceHey */
+    width: auto;
+    image-rendering: pixelated; /* Para mantener la estética retro de los GIFs */
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.stamp-retro:hover {
+    transform: scale(1.1); /* Efecto zoom cuando pasas el mouse */
+    filter: drop-shadow(0 0 5px #00ffff);
+}
